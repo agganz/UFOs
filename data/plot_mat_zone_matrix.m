@@ -75,6 +75,6 @@ c.Label.String = 'Number of TIEs';
 c.TickLabelInterpreter = 'latex';
 c.Ticks = ctaxis;
 box on;
-grid on;
+grid off;
 c.FontSize = 15;
 colormap(jet)

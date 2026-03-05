@@ -46,8 +46,8 @@ def plot_bar(disr, no_disr, labels, x_label, title_plot):
 
     fig, ax = plt.subplots()
     fig.set_size_inches(9, 8)
-    rects1 = ax.bar(x - width/2, disr, width, label='Disruptive', color='tab:red')
-    rects2 = ax.bar(x + width/2, no_disr, width, label='Non Disruptive', color="#0072BD")
+    rects1 = ax.bar(x - width/2, disr, width, label='Disruptive', color='#bb9643') # color original: tab:red
+    rects2 = ax.bar(x + width/2, no_disr, width, label='Non Disruptive', color="#89857b") # color original: #0072BD
 
     ax.set_ylabel('Number of TIEs')
     ax.set_xlabel(x_label)
