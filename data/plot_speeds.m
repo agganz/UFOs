@@ -22,16 +22,16 @@ for i = 1 : size(datavuv, 1)
         if speed < 0
             speed = -10;
             if no_disr_no_mes_flag
-                scatter(i, speed, 120, 'MarkerEdgeColor', "#0072BD", 'LineWidth', 1, 'MarkerFaceColor', '#2ca02C', 'Marker', 'x', 'HandleVisibility', 'off')
+                scatter(i, speed, 120, 'MarkerEdgeColor', "#2ca02C", 'LineWidth', 1, 'MarkerFaceColor', '#2ca02C', 'Marker', 'x', 'HandleVisibility', 'off')
             else
-                scatter(i, speed, 120, 'MarkerEdgeColor', "#0072BD", 'LineWidth', 1, 'MarkerFaceColor', '#2ca02C', 'Marker', 'x', 'DisplayName', "Non-Disruptive, can't measure")
+                scatter(i, speed, 120, 'MarkerEdgeColor', "#2ca02C", 'LineWidth', 1, 'MarkerFaceColor', '#2ca02C', 'Marker', 'x', 'DisplayName', "Non-Disruptive, can't measure")
                 no_disr_no_mes_flag = true;
             end
         else
             if no_disr_flag
-                scatter(i, speed, 'MarkerFaceColor', "#0072BD", 'MarkerEdgeColor','#2ca02C', 'HandleVisibility', 'off')
+                scatter(i, speed, 'MarkerFaceColor', "#2ca02C", 'MarkerEdgeColor','#2ca02C', 'HandleVisibility', 'off')
             else
-                scatter(i, speed, 'MarkerFaceColor', "#0072BD", 'MarkerEdgeColor','#2ca02C', 'DisplayName', 'Non-disruptive pulse')
+                scatter(i, speed, 'MarkerFaceColor', "#2ca02C", 'MarkerEdgeColor','#2ca02C', 'DisplayName', 'Non-disruptive pulse')
                 no_disr_flag = true;
             end
         end
@@ -39,17 +39,17 @@ for i = 1 : size(datavuv, 1)
         if speed < 0
             speed = -10;
             if disr_no_mes_flag
-                scatter(i, speed, 120, 'MarkerFaceColor', '#d62728', 'LineWidth', 1, 'MarkerEdgeColor', '#d62728', 'Marker', 'x', 'HandleVisibility', 'off')
+                scatter(i, speed, 120, 'MarkerFaceColor', '#bb9643', 'LineWidth', 1, 'MarkerEdgeColor', '#bb9643', 'Marker', 'x', 'HandleVisibility', 'off')
             else
-                scatter(i, speed, 120, 'MarkerFaceColor', '#d62728', 'LineWidth', 1, 'MarkerEdgeColor', '#d62728', 'Marker', 'x', 'DisplayName', "Disruptive, can't measure")
+                scatter(i, speed, 120, 'MarkerFaceColor', '#bb9643', 'LineWidth', 1, 'MarkerEdgeColor', '#bb9643', 'Marker', 'x', 'DisplayName', "Disruptive, can't measure")
 
                 disr_no_mes_flag = true;
             end
         else
             if disr_flag
-                scatter(i, speed, 'MarkerFaceColor', "#d62728", 'MarkerEdgeColor', '#d62728', 'HandleVisibility', 'off')
+                scatter(i, speed, 'MarkerFaceColor', "#bb9643", 'MarkerEdgeColor', '#bb9643', 'HandleVisibility', 'off')
             else
-                scatter(i, speed, 'MarkerFaceColor', "#d62728", 'MarkerEdgeColor', '#d62728', 'DisplayName', 'Disruptive pulse')
+                scatter(i, speed, 'MarkerFaceColor', "#bb9643", 'MarkerEdgeColor', '#bb9643', 'DisplayName', 'Disruptive pulse')
                 disr_flag = true;
             end
         end
