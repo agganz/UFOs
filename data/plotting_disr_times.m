@@ -67,17 +67,19 @@ close all;
 datavuv = importvuv('data_vuv.xlsx');
 unique_vuv_pulses = unique(datavuv.Pulse);
 
-scatter(1 : length(list_disr_time), list_disr_time, 'filled', 'HandleVisibility', 'off')
+scatter(1 : length(list_disr_time), list_disr_time, 12, 'filled', 'HandleVisibility', 'off')
 msg1 = strcat("Pulsos con disrupciones: ", num2str(total_pulses - count_no_disr));
 disp(msg1)
 disp(strcat("Total pulses: ", num2str(total_pulses)))
 xlim([1, length(unique_pulses)])
-ylabel('$t_{TIE} - t_{disruption}$ (s)', 'Interpreter', 'latex')
-yregion(-0.5, 0.5,'FaceColor','g','EdgeColor','k', 'DisplayName', "$\pm$0.5 seconds discrepancy")
+ylabel('$\Delta t$ ($t_{\mathrm{TIE}} - t_{\mathrm{disruption}}$) (s)', 'Interpreter', 'latex')
+yregion(0, 0.5,'FaceColor','g','EdgeColor','k', 'DisplayName', "$0s \leq \Delta t \leq 0.5$s")
+yregion(-0.32, 0, 'FaceColor', 'r', 'EdgeColor', 'k', 'DisplayName', '$-0.320s \leq \Delta t \leq 0$s')
 xlabel('Pulse counter', 'Interpreter', 'latex')
 title('Time difference between TIE and disruption', 'Interpreter', 'latex')
-legend('Interpreter', 'latex')
+legend('Interpreter', 'latex', 'NumColumns', 2)
 set(gca,'FontSize',13);
+box on
 
 
 
