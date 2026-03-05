@@ -105,7 +105,7 @@ class MainWindow(QMainWindow):
         self.conf_image_layout.addRow("Video real frame rate:", self.delta_time_box)
 
         self.time_scale_factor = QLineEdit()
-        self.conf_image_layout.addRow("Time scale factor (m/pixel):", self.time_scale_factor)
+        self.conf_image_layout.addRow("Size scale (m/pixel):", self.time_scale_factor)
         self.time_scale_factor.setText('1.0')
 
 
