@@ -63,18 +63,22 @@ ctaxis = 0 : 2 : max(matrix_in, [], 'all');
 imagesc(matrix_in)
 xticks(1:11)
 yticks(1:7)
-xticklabels({'UDPT', 'IWGL', 'UIWP', 'NPL', 'LH', 'ILA', 'Div.', 'BEION4', '4D', 'ICRH', 'NS/NC'})
-yticklabels({'Ti', 'W', 'Ni', 'Mo', 'Other', 'Comb.', 'NS/NC'})
+xticklabels({'UDPT', 'IWGL', 'UIWP', 'NPL', 'LH', 'ILA', 'Divertor', 'BEION4', '4D', 'ICRH', 'Unsure'})
+yticklabels({'Ti', 'W', 'Ni', 'Mo', 'Other', 'Comb.', 'Unsure'})
 ax = gca;
-ax.FontSize = 15;
+ax.XAxis.TickLabelInterpreter = 'latex';
+ax.YAxis.TickLabelInterpreter = 'latex';
+ax.FontSize = 16;
 xlabel('Area in device', 'Interpreter', 'latex')
 ylabel('TIE material', 'Interpreter', 'latex')
 title('Distribution of TIEs in device', 'Interpreter', 'latex')
 c = colorbar;
 c.Label.String = 'Number of TIEs';
+c.Label.Interpreter = 'latex';
 c.TickLabelInterpreter = 'latex';
 c.Ticks = ctaxis;
 box on;
 grid off;
-c.FontSize = 15;
+c.FontSize = 16;
+set(gcf, 'Units', 'inches', 'Position', [0, 0, 6, 5])
 colormap(jet)

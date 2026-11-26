@@ -22,16 +22,16 @@ for i = 1 : size(datavuv, 1)
         if speed < 0
             speed = -10;
             if no_disr_no_mes_flag
-                scatter(i, speed, 120, 'MarkerEdgeColor', "#2ca02C", 'LineWidth', 1, 'MarkerFaceColor', '#2ca02C', 'Marker', 'x', 'HandleVisibility', 'off')
+                scatter(i, speed, 120, 'MarkerEdgeColor', "#1f77b4", 'LineWidth', 1, 'MarkerFaceColor', '#1f77b4', 'Marker', 'x', 'HandleVisibility', 'off')
             else
-                scatter(i, speed, 120, 'MarkerEdgeColor', "#2ca02C", 'LineWidth', 1, 'MarkerFaceColor', '#2ca02C', 'Marker', 'x', 'DisplayName', "Non-Disruptive, can't measure")
+                scatter(i, speed, 120, 'MarkerEdgeColor', "#1f77b4", 'LineWidth', 1, 'MarkerFaceColor', '#1f77b4', 'Marker', 'x', 'DisplayName', "Non-Disruptive, can't measure")
                 no_disr_no_mes_flag = true;
             end
         else
             if no_disr_flag
-                scatter(i, speed, 'MarkerFaceColor', "#2ca02C", 'MarkerEdgeColor','#2ca02C', 'HandleVisibility', 'off')
+                scatter(i, speed, 'MarkerFaceColor', "#1f77b4", 'MarkerEdgeColor','#1f77b4', 'HandleVisibility', 'off')
             else
-                scatter(i, speed, 'MarkerFaceColor', "#2ca02C", 'MarkerEdgeColor','#2ca02C', 'DisplayName', 'Non-disruptive pulse')
+                scatter(i, speed, 'MarkerFaceColor', "#1f77b4", 'MarkerEdgeColor','#1f77b4', 'DisplayName', 'Non-disruptive pulse')
                 no_disr_flag = true;
             end
         end
@@ -39,17 +39,17 @@ for i = 1 : size(datavuv, 1)
         if speed < 0
             speed = -10;
             if disr_no_mes_flag
-                scatter(i, speed, 120, 'MarkerFaceColor', '#bb9643', 'LineWidth', 1, 'MarkerEdgeColor', '#bb9643', 'Marker', 'x', 'HandleVisibility', 'off')
+                scatter(i, speed, 120, 'MarkerFaceColor', '#d62728', 'LineWidth', 1, 'MarkerEdgeColor', '#d62728', 'Marker', 'x', 'HandleVisibility', 'off')
             else
-                scatter(i, speed, 120, 'MarkerFaceColor', '#bb9643', 'LineWidth', 1, 'MarkerEdgeColor', '#bb9643', 'Marker', 'x', 'DisplayName', "Disruptive, can't measure")
+                scatter(i, speed, 120, 'MarkerFaceColor', '#d62728', 'LineWidth', 1, 'MarkerEdgeColor', '#d62728', 'Marker', 'x', 'DisplayName', "Disruptive, can't measure")
 
                 disr_no_mes_flag = true;
             end
         else
             if disr_flag
-                scatter(i, speed, 'MarkerFaceColor', "#bb9643", 'MarkerEdgeColor', '#bb9643', 'HandleVisibility', 'off')
+                scatter(i, speed, 'MarkerFaceColor', "#d62728", 'MarkerEdgeColor', '#d62728', 'HandleVisibility', 'off')
             else
-                scatter(i, speed, 'MarkerFaceColor', "#bb9643", 'MarkerEdgeColor', '#bb9643', 'DisplayName', 'Disruptive pulse')
+                scatter(i, speed, 'MarkerFaceColor', "#d62728", 'MarkerEdgeColor', '#d62728', 'DisplayName', 'Disruptive pulse')
                 disr_flag = true;
             end
         end
@@ -62,9 +62,11 @@ title('Normalised TIE speeds', 'Interpreter', 'latex')
 xlabel('TIE index in reduced dataset', 'Interpreter', 'latex')
 ylabel('Normalised TIE speed (m/s)', 'Interpreter', 'latex')
 ax = gca;
+ax.XAxis.TickLabelInterpreter = 'latex';
+ax.YAxis.TickLabelInterpreter = 'latex';
 legend('Interpreter', 'latex')
-ax.FontSize = 15;
+ax.FontSize = 16;
 box on
 grid on
-
+set(gcf, 'Units', 'inches', 'Position', [0, 0, 6, 5])
 hold off

@@ -408,9 +408,14 @@ class MainWindow(QMainWindow):
 
         if size_det != '':
             params.filterByArea = True
-            min_size, max_size = re.findall(r"[+]?(?:\d*\.*\d+)", size_det)
-            params.minArea = int(min_size)
-            params.maxArea = int(max_size)
+            try:
+                min_size, max_size = re.findall(r"[+]?(?:\d*\.*\d+)", size_det)
+                params.minArea = int(min_size)
+                params.maxArea = int(max_size)
+            except ValueError:
+                self.show_error_message('Could not read size parameters. Default values will be set.')
+                params.minArea = 10
+                params.maxArea = 100
         else:
             params.filterByArea = False
             
